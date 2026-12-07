@@ -22,3 +22,4 @@ prove each change, never print or commit keys.
   and App are for signing in with Google in a browser sheet, which Google requires; that change
   comes next on the website). Icon and splash from the Cadence mark (assets/, generated with
   @capacitor/assets). Offline page in www/offline.html.
+- Sign-in link (Dec 2026, Carol): the app opens app.mydailycadence.cadence://signin links (iOS CFBundleURLTypes in Info.plist; Android an intent filter on MainActivity using @string/custom_url_scheme, host signin), which carry the sealed session back from the Google sign-in sheet (the website's /app-signin; see src/lib/app-signin.ts in amy-bayer-coaching). Capacitor 9's App.swift already passes opened links to the App plugin. CI checks both are registered.
