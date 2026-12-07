@@ -1,0 +1,43 @@
+# Checks for every pull request: the app's settings are valid and the Android app builds.
+# Nothing here signs, uploads or publishes anything.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Sync the app settings into the native projects
+        run: npx cap sync
+      - name: Opens only Cadence, under the right app ID
+        run: |
+          node -e '
+            const c = require("./android/app/src/main/assets/capacitor.config.json");
+            const ok = c.appId === "app.mydailycadence.cadence" && c.appName === "Cadence"
+              && c.server.url === "https://clients.mydailycadence.app"
+              && JSON.stringify(c.server.allowNavigation) === JSON.stringify(["clients.mydailycadence.app"]);
+            if (!ok) { console.error(c); process.exit(1); }
+          '
+      - name: Build
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
