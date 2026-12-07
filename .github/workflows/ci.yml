@@ -43,6 +43,12 @@ jobs:
           grep -q '<string>app.mydailycadence.cadence</string>' ios/App/App/Info.plist
           grep -q 'CFBundleURLSchemes</key>' ios/App/App/Info.plist
           grep -q 'android:scheme="@string/custom_url_scheme" android:host="signin"' android/app/src/main/AndroidManifest.xml
+      - name: Phone notifications are wired up (Firebase messaging, iOS push)
+        run: |
+          grep -q 'FirebaseMessagingPlugin' android/app/src/main/assets/capacitor.config.json
+          grep -q 'capacitorDidRegisterForRemoteNotifications' ios/App/App/AppDelegate.swift
+          grep -q '<key>aps-environment</key>' ios/App/App/App.entitlements
+          test "$(grep -c 'CODE_SIGN_ENTITLEMENTS = App/App.entitlements;' ios/App/App.xcodeproj/project.pbxproj)" = 2
       - name: Build
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon

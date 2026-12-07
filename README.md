@@ -28,6 +28,14 @@ npx cap sync        # after any change to capacitor.config.ts or the plugins
 - Android: `cd android && ./gradlew assembleDebug` (the checks on every pull request do this).
 - iPhone: needs Xcode on a Mac, or the cloud build service.
 
+## Phone notifications
+
+Sent through Firebase (project "Cadence App", `cadence-app-a570c`). Each build needs the project's
+`GoogleService-Info.plist` (iOS, in `ios/App/App/`) and `google-services.json` (Android, in
+`android/app/`), downloaded from Firebase → Project settings. They are kept in the cloud build
+service, not in git. iPhone notifications also need Apple's push key uploaded to Firebase →
+Cloud Messaging.
+
 ## Rules
 
 See [AGENTS.md](AGENTS.md).

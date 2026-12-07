@@ -16,7 +16,15 @@ const config: CapacitorConfig = {
     contentInset: "automatic",
     limitsNavigationsToAppBoundDomains: false,
   },
+  // Avoids a Swift Package Manager name clash with Firebase (the messaging plugin's README).
+  experimental: {
+    ios: { spm: { packageOptions: { "@capacitor-firebase/messaging": { symlink: true } } } },
+  },
   plugins: {
+    // Phone notifications show while Cadence is open too (migration 0089 on the website).
+    FirebaseMessaging: {
+      presentationOptions: ["badge", "sound", "alert"],
+    },
     SplashScreen: {
       launchShowDuration: 1200,
       backgroundColor: "#FAF9F6",
