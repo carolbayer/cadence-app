@@ -45,6 +45,7 @@ jobs:
           grep -A1 'ITSAppUsesNonExemptEncryption' ios/App/App/Info.plist | grep -q '<false/>'
           test "$(grep -c 'AppSignIn.swift' ios/App/App.xcodeproj/project.pbxproj)" = 4
           grep -q 'CadenceBridgeViewController()' ios/App/App/CapacitorView.swift
+          test "$(grep -c 'TARGETED_DEVICE_FAMILY = 1;' ios/App/App.xcodeproj/project.pbxproj)" = 2
           grep -q 'registerPluginInstance(AppSignInPlugin())' ios/App/App/AppSignIn.swift
           grep -q 'android:scheme="@string/custom_url_scheme" android:host="signin"' android/app/src/main/AndroidManifest.xml
       - name: Phone notifications are wired up (Firebase messaging, iOS push)
