@@ -50,6 +50,10 @@ jobs:
           grep -q 'capacitorDidRegisterForRemoteNotifications' ios/App/App/AppDelegate.swift
           grep -q '<key>aps-environment</key>' ios/App/App/App.entitlements
           test "$(grep -c 'CODE_SIGN_ENTITLEMENTS = App/App.entitlements;' ios/App/App.xcodeproj/project.pbxproj)" = 2
+      - name: Cloud build recipe reads, and the Firebase settings file is in the iPhone app
+        run: |
+          python3 -c "import yaml; w = yaml.safe_load(open('codemagic.yaml'))['workflows']; assert {'ios-testflight', 'android-test'} <= set(w)"
+          test "$(grep -c 'GoogleService-Info.plist' ios/App/App.xcodeproj/project.pbxproj)" = 4
       - name: Build
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon

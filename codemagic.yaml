@@ -1,0 +1,66 @@
+# Cloud builds on Codemagic (codemagic.io; Carol's personal account, 500 free macOS minutes a month).
+# Started by hand from Codemagic, never on every push. Nothing secret is in this file:
+# - "Cadence App Store Connect" is the App Store Connect API key, added once in Codemagic
+#   (Integrations → Developer Portal). Codemagic uses it to sign the app and upload it.
+# - The "firebase" group holds GOOGLE_SERVICE_INFO_PLIST and GOOGLE_SERVICES_JSON: the Firebase
+#   project's two app settings files, base64-encoded (Codemagic → Environment variables).
+workflows:
+  ios-testflight:
+    name: iPhone to TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      app_store_connect: Cadence App Store Connect
+    environment:
+      groups:
+        - firebase
+      vars:
+        APP_STORE_APPLE_ID: 6844306864
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: app.mydailycadence.cadence
+    scripts:
+      - name: Install
+        script: npm ci
+      - name: Firebase settings file
+        script: echo "$GOOGLE_SERVICE_INFO_PLIST" | base64 --decode > ios/App/App/GoogleService-Info.plist
+      - name: Sync the app settings and plugins
+        script: npx cap sync ios
+      - name: Signing profiles
+        script: xcode-project use-profiles
+      - name: Build number (one more than the last on TestFlight)
+        script: |
+          LAST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $((LAST + 1));/" \
+            ios/App/App.xcodeproj/project.pbxproj
+      - name: Build
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  android-test:
+    name: Android test build
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      groups:
+        - firebase
+      node: 24
+      java: 21
+    scripts:
+      - name: Install
+        script: npm ci
+      - name: Firebase settings file
+        script: echo "$GOOGLE_SERVICES_JSON" | base64 --decode > android/app/google-services.json
+      - name: Sync the app settings and plugins
+        script: npx cap sync android
+      - name: Build
+        script: cd android && ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk
