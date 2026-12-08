@@ -42,6 +42,7 @@ jobs:
         run: |
           grep -q '<string>app.mydailycadence.cadence</string>' ios/App/App/Info.plist
           grep -q 'CFBundleURLSchemes</key>' ios/App/App/Info.plist
+          grep -A1 'ITSAppUsesNonExemptEncryption' ios/App/App/Info.plist | grep -q '<false/>'
           grep -q 'android:scheme="@string/custom_url_scheme" android:host="signin"' android/app/src/main/AndroidManifest.xml
       - name: Phone notifications are wired up (Firebase messaging, iOS push)
         run: |
