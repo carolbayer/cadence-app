@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 *.log
 ios/App/CapApp-SPM/symlinks/CapacitorFirebaseMessaging
+ios/App/App/GoogleService-Info.plist
+android/app/google-services.json

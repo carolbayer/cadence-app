@@ -9,8 +9,8 @@ prove each change, never print or commit keys.
 - Keep the shell thin: if something can be done on the website, do it there, not here.
 - Only clients.mydailycadence.app opens inside the app (`allowNavigation`); every other link goes
   to the phone's browser.
-- Never commit signing keys, provisioning profiles, keystores, `google-services.json` or
-  APNs keys. They go in the cloud build service's secrets.
+- Never commit signing keys, provisioning profiles, keystores, App Store Connect API keys,
+  `google-services.json`, `GoogleService-Info.plist` or APNs keys. They go in the cloud build service's secrets.
 - Don't change the app ID (`app.mydailycadence.cadence`) once it's in a store: it can't be changed
   there.
 - After a change, add a note below (what, and why).
@@ -24,3 +24,4 @@ prove each change, never print or commit keys.
   @capacitor/assets). Offline page in www/offline.html.
 - Sign-in link (Dec 2026, Carol): the app opens app.mydailycadence.cadence://signin links (iOS CFBundleURLTypes in Info.plist; Android an intent filter on MainActivity using @string/custom_url_scheme, host signin), which carry the sealed session back from the Google sign-in sheet (the website's /app-signin; see src/lib/app-signin.ts in amy-bayer-coaching). Capacitor 9's App.swift already passes opened links to the App plugin. CI checks both are registered.
 - Phone notifications (Dec 2026, Carol; website side: migration 0089, src/lib/push*.ts in amy-bayer-coaching): @capacitor-firebase/messaging (Firebase Cloud Messaging for iPhone and Android; firebase is its required companion package). iOS: AppDelegate hands the push token and incoming notifications to the plugin, App.entitlements turns on push (aps-environment production; CODE_SIGN_ENTITLEMENTS in both build settings), UIBackgroundModes remote-notification, and the plugin's SPM symlink option (its symlink is git-ignored; `npx cap sync` makes it). Android: no Firebase Analytics. Not in git, added by the cloud build: GoogleService-Info.plist (iOS) and google-services.json (Android), from the Firebase project "Cadence App" (cadence-app-a570c, carolfbayer@gmail.com). Apple's push key is uploaded to Firebase once the developer account is approved. CI checks it's all wired up.
+- Cloud builds (Dec 2026, Carol): codemagic.yaml, run by hand on Codemagic (Carol's personal account, free minutes). ios-testflight: npm ci, writes GoogleService-Info.plist from the firebase group's GOOGLE_SERVICE_INFO_PLIST (base64), cap sync, signs with Codemagic's automatic App Store signing (the "Cadence App Store Connect" integration: an App Store Connect API key added in Codemagic), sets the build number to one more than TestFlight's latest (App Store Connect app 6844306864, "My Daily Cadence"; the phone shows "Cadence"), builds and sends it to TestFlight. android-test: same with google-services.json (GOOGLE_SERVICES_JSON), a debug APK. The Xcode project lists GoogleService-Info.plist in the app's resources (the file itself is git-ignored, like capacitor.config.json). Apple Team ID P3TY2XT46G. CI checks the recipe reads and the file is listed.
