@@ -16,6 +16,7 @@
     "@capacitor/ios": "^9.1.1",
     "@capacitor/splash-screen": "^9.0.2",
     "@capacitor/status-bar": "^9.0.2",
+    "@capgo/capacitor-speech-recognition": "^9.0.0",
     "firebase": "^12.19.0"
   },
   "devDependencies": {
