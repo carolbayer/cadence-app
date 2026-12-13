@@ -61,6 +61,10 @@ jobs:
           grep -q ':capgo-capacitor-speech-recognition' android/capacitor.settings.gradle
           grep -q '<key>NSMicrophoneUsageDescription</key>' ios/App/App/Info.plist
           grep -q '<key>NSSpeechRecognitionUsageDescription</key>' ios/App/App/Info.plist
+      - name: Taking or choosing a photo (iPhone permission messages; iOS closes the app without them)
+        run: |
+          grep -q '<key>NSCameraUsageDescription</key>' ios/App/App/Info.plist
+          grep -q '<key>NSPhotoLibraryUsageDescription</key>' ios/App/App/Info.plist
       - name: Meetings from your calendar (PhoneCalendar plugin, iPhone permission messages)
         run: |
           test "$(grep -c 'PhoneCalendar.swift' ios/App/App.xcodeproj/project.pbxproj)" = 4
