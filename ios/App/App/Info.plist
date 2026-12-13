@@ -65,6 +65,10 @@
 	<string>Cadence looks at your calendar for coffees and meetings with your contacts, so you can count them as touches with one tap. Your calendar stays on your phone.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Cadence looks at your calendar for coffees and meetings with your contacts, so you can count them as touches with one tap. Your calendar stays on your phone.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Cadence uses the camera when you take a photo, like an open house sign-in sheet to add people to your contacts, or a picture for the community.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Cadence opens your photos when you choose one, like a screenshot to add people to your contacts, or a picture for the community.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Cadence uses the microphone when you tap the mic to say a quick command or tell it how a call or visit went.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
