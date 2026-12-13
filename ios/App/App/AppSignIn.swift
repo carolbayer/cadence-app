@@ -59,5 +59,6 @@ public class AppSignInPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPr
 class CadenceBridgeViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(AppSignInPlugin())
+        bridge?.registerPluginInstance(PhoneCalendarPlugin()) // PhoneCalendar.swift
     }
 }

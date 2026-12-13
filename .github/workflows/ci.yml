@@ -61,6 +61,12 @@ jobs:
           grep -q ':capgo-capacitor-speech-recognition' android/capacitor.settings.gradle
           grep -q '<key>NSMicrophoneUsageDescription</key>' ios/App/App/Info.plist
           grep -q '<key>NSSpeechRecognitionUsageDescription</key>' ios/App/App/Info.plist
+      - name: Meetings from your calendar (PhoneCalendar plugin, iPhone permission messages)
+        run: |
+          test "$(grep -c 'PhoneCalendar.swift' ios/App/App.xcodeproj/project.pbxproj)" = 4
+          grep -q 'registerPluginInstance(PhoneCalendarPlugin())' ios/App/App/AppSignIn.swift
+          grep -q '<key>NSCalendarsFullAccessUsageDescription</key>' ios/App/App/Info.plist
+          grep -q '<key>NSCalendarsUsageDescription</key>' ios/App/App/Info.plist
       - name: Cloud build recipe reads, and the Firebase settings file is in the iPhone app
         run: |
           python3 -c "import yaml; w = yaml.safe_load(open('codemagic.yaml'))['workflows']; assert {'ios-testflight', 'android-test'} <= set(w)"
